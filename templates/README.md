@@ -90,6 +90,62 @@ go get github.com/uug-ai/{{ REPO_NAME }}
 
 ---
 
+### Environment
+
+Describe the prerequisites, setup steps, and — most importantly — the environment variables that configure the application. Scan your project for all `os.Getenv` calls (or your framework's equivalent) and list every variable in the table below.
+
+```markdown
+## Environment
+
+### Prerequisites
+
+- **Go** {{ GO_VERSION }} or later
+- **Docker** (optional, for containerized development)
+- **Make** (optional, for task automation)
+
+### Setup
+
+\```bash
+# Clone the repository
+git clone https://github.com/uug-ai/{{ REPO_NAME }}.git
+cd {{ REPO_NAME }}
+
+# Install dependencies
+go mod download
+
+# Verify the setup
+go build ./...
+go test ./...
+\```
+
+### Environment Variables
+
+Next to volume mounts or configuration files, you can override the configuration using environment variables. This makes deploying with `kubernetes` much easier and more scalable.
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `{{ ENV_VAR_1 }}` | {{ Short explanation of what this variable controls. }} | `"{{ default }}"` |
+| `{{ ENV_VAR_2 }}` | {{ Short explanation of what this variable controls. }} | `"{{ default }}"` |
+| `{{ ENV_VAR_3 }}` | {{ Short explanation of what this variable controls. }} | `""` |
+| … | … | … |
+
+> **How to build this table:** search your codebase for `os.Getenv`, `viper.Get*`, or any config-loading calls. Each hit should become a row. Keep the descriptions short (one sentence) and always provide the default — use `""` when none is set.
+
+**Example `.env` file:**
+
+\```env
+{{ ENV_VAR_1 }}=value1
+{{ ENV_VAR_2 }}=value2
+{{ ENV_VAR_3 }}=value3
+\```
+
+> **Tip:** Never commit `.env` files with real credentials. Add `.env` to your `.gitignore`.
+```
+
+> **Tip:** Only include prerequisites that are actually required. Mark optional tools clearly so users aren't blocked unnecessarily. For the environment variables table, aim to be **exhaustive** — list every variable the application reads, even optional ones. Users should never have to dig through source code to find a config knob.
+
+---
+
 ### Quick Start
 
 Provide the **shortest possible** working example that shows the core value of the library. The reader should be able to copy-paste this and have something running.
@@ -447,6 +503,7 @@ Use this checklist to verify your README is complete:
 - [ ] **Title & description** — Clear, one-sentence project summary
 - [ ] **Features** — 5–8 bold-labeled bullet points
 - [ ] **Installation** — `go get` command
+- [ ] **Environment Variables** — Exhaustive table of all env vars with descriptions and defaults
 - [ ] **Quick Start** — Minimal working example (< 30 lines)
 - [ ] **Core Concepts** — Design patterns and architecture
 - [ ] **Usage Examples** — Detailed, runnable code for common scenarios
